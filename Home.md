@@ -1,5 +1,5 @@
 Welcome to the scribble wiki!
 
-[Syntax]
+[[Syntax]]
 
-[ARM64]
+[[ARM64]]
