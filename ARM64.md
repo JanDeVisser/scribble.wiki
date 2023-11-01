@@ -1,5 +1,5 @@
 ARM64
 
-[[Cheatsheet|ARM64CheatSheet]]
+[[Cheatsheet|ARM64-CheatSheet]]
 
-[[Operator Implementation]]
+[[Operator Implementation|ARM64-Operators]]
