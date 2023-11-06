@@ -40,3 +40,44 @@ funcname:
     ldp         fp,lr,[sp],#16
     ret
 ```
+
+## Condition code suffixes and related flags
+
+In the A64 instruction set, there are a few instructions that are truly conditional. Truly conditional means that when the condition is false, the instruction advances the program counter but has no other effect.
+The conditional branch, B.cond is a truly conditional instruction. The condition code is appended to the instruction with a '.' delimiter, for example `b.eq`.
+
+There are other truly conditional branch instructions that execute depending on the value of the Zero condition flag. You cannot append any condition code suffix to them. These instructions are:
+
+* `CBNZ`
+* `CBZ`
+* `TBNZ`
+* `TBZ`
+
+There are a few A64 instructions that are unconditionally executed but use the condition code as a source operand. These instructions always execute but the operation depends on the value of the condition code. These instructions can be categorized as:
+
+* Conditional data processing instructions, for example `CSEL`.
+* Conditional comparison instructions, `CCMN` and `CCMP`.
+
+In these instructions, you specify the condition code in the final operand position, for example `CSEL Wd,Wm,Wn,NE`.
+
+Condition code suffixes define the conditions that must be met for the instruction to execute.
+
+The following table shows the condition codes that you can use and the flag settings they depend on:
+
+Suffix|Flags|Meaning
+:------:|-----|-------
+`EQ` | `z` set | Equal
+`NE` | `z` clear | Not equal
+`CS` or `HS` | `c` set | Higher or same (unsigned >=)
+`CC` or `LO` | `c` clear | Lower (unsigned <)
+`MI` | `n` set | Negative
+`PL` | `n` clear | Positive or zero
+`VS` | `v` set | Overflow 
+`VC` | `v` clear | No overflow
+`HI` | `c` set and `z` clear | Higher (unsigned >)
+`LS` | `c` clear or `z` set | Lower or same (unsigned <=)
+`GE` | `n` and `v` same | Signed >=
+`LT` | `n` and `v` different | Signed <
+`GT` | `z` clear, `n` and `v` same | Signed >
+`LE` | `z` set, `n` and `v` different | Signed <=
+`AL` | Any | Always. This suffix is usually omitted
