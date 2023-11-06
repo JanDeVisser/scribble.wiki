@@ -68,16 +68,16 @@ Suffix|Flags|Meaning
 :------:|-----|-------
 `EQ` | `z` set | Equal
 `NE` | `z` clear | Not equal
-`CS` or `HS` | `c` set | Higher or same (unsigned >=)
-`CC` or `LO` | `c` clear | Lower (unsigned <)
+`CS` or `HS` | `c` set | Higher or same (unsigned `>=`)
+`CC` or `LO` | `c` clear | Lower (unsigned `<`)
 `MI` | `n` set | Negative
 `PL` | `n` clear | Positive or zero
 `VS` | `v` set | Overflow 
 `VC` | `v` clear | No overflow
-`HI` | `c` set and `z` clear | Higher (unsigned >)
-`LS` | `c` clear or `z` set | Lower or same (unsigned <=)
-`GE` | `n` and `v` same | Signed >=
-`LT` | `n` and `v` different | Signed <
-`GT` | `z` clear, `n` and `v` same | Signed >
-`LE` | `z` set, `n` and `v` different | Signed <=
+`HI` | `c` set and `z` clear | Higher (unsigned `>`)
+`LS` | `c` clear or `z` set | Lower or same (unsigned `<=`)
+`GE` | `n` and `v` same | Signed `>=`
+`LT` | `n` and `v` different | Signed `<`
+`GT` | `z` clear, `n` and `v` same | Signed `>`
+`LE` | `z` set, `n` and `v` different | Signed `<=`
 `AL` | Any | Always. This suffix is usually omitted
