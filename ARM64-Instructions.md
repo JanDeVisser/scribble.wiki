@@ -12,3 +12,5 @@ The reference description of some of the instructions I've had to look up repeat
 | `CSINV` | Conditional Select Invert | `CSINV Rd, Rn, Rm, cond` | `Rd = (cond) ? Rn : ~Rm`||`CINV` `CSETM`
 | `CSNEG` | Conditional Select Negation | `CSNEG Rd, Rn, Rm, cond` | `Rd = (cond) ? Rn : -Rm`||`CNEG`
 | `MADD` | Multiply-Add | `MADD Rd, Rn, Rm, Ra` | `Rd = Ra + Rn * Rm`||`MUL`
+| `MVN` | Bitwise NOT | `MVN Rd, Rn [,shift amount]` | `~shift(Rn, amount)` | `ORN Rd, wzr, Rn [,shift amount]`
+| `NEG` | Negate | `NEG Rd, Rn [,shift amount]` | `Rd = 0 - shift(Rn, amount)` | `SUB Rd, wzr, Rn [,shift amount]`
